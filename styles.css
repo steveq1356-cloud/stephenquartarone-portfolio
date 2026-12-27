@@ -702,3 +702,12 @@ main{counter-reset:fig sec}
   body::before,.site-header,.coords,.hero-drawing{display:none}
   body{background:#fff}
 }
+
+/* image placeholder: stands in for a figure image until the file is added */
+.fig-placeholder{
+  display:grid;place-content:center;gap:8px;min-height:300px;margin:14px;padding:24px;
+  border:2px dashed var(--line-strong);text-align:center;color:var(--ink-3);font-size:14px;line-height:1.5;cursor:default
+}
+.fig-placeholder b{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.fig-placeholder code{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.fig-plate:has(.fig-placeholder){cursor:default}
