@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261227d">
+<link rel="stylesheet" href="styles.css?v=20261227e">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -47,9 +47,9 @@
     <a class="back" href="index.html#projects"><span class="arrow">←</span> All projects</a>
     <span class="proj-no">PROJECT <b>P-02</b> / 06</span>
   </div>
-  <p class="eyebrow">Forge · Mechanical design · Robotics</p>
+  <p class="eyebrow">Forge · Scissor lift · Mechanical design</p>
   <h1>BagAlong — Autonomous Tag-Along Bag</h1>
-  <p class="case-subtitle">The hands-free helper: a bag that follows its user and lifts its load 15 in on command.</p>
+  <p class="case-subtitle">The hands-free helper: a bag that follows its user. I designed and built its scissor lift, which raises 20 kg through 15 in on command.</p>
   <div class="tb">
     <div><span class="label">Organization</span><div class="tb-org"><img class="org-logo" src="logo-northeastern.png" alt=""><strong>Forge, Northeastern University</strong></div></div>
     <div><span class="label">Date</span><strong>Fall 2026</strong></div>
@@ -63,14 +63,42 @@
 </aside>
 <div class="watch-main">
 <section class="impact reveal" aria-label="Key results">
-  <div><span class="label">Payload</span><strong>20 kg</strong><span>Raised by the scissor lift</span></div>
+  <div><span class="label">Payload</span><strong>20 kg</strong><span>Raised by my scissor lift</span></div>
   <div><span class="label">Travel</span><strong>15 in</strong><span>From lowered to raised</span></div>
   <div><span class="label">Top plate</span><strong>32×</strong><span>Stiffer after my rib fix</span></div>
 </section>
 <section class="story">
-  <div class="story-head reveal"><h2>Overview</h2></div>
+  <div class="story-head reveal"><h2>My part: the scissor lift</h2></div>
   <div class="story-copy reveal">
-<p>BagAlong was built by an 8-person team in Forge, Northeastern’s student hardware program. The bag follows a UWB tag on the user’s phone, and a Bluetooth web app switches it between Follow, Raise, and Lower. I owned the scissor lift.</p>
+<p>I owned the lift end to end: the mechanism, its frame, motor and torque selection, and the electrical integration. A lead screw drives the scissor to raise 20 kg through 15 in.</p>
+<p>The arms are water-jetted aluminum pivoting on 6 mm and 12 mm linear rods, located by 3D-printed corner blocks and split clamp shaft collars. I modeled the full lift in the team’s Onshape assembly to check clearances against the frame and electronics before anything was cut.</p>
+  </div>
+<div class="gallery single reveal">
+<figure class="fig photo">
+  <div class="fig-plate"><img src="bagalong-lift.jpg" alt="Built scissor lift inside the BagAlong frame carrying a test load" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
+  <figcaption>The built lift inside the aluminum extrusion frame, carrying a test load.</figcaption>
+</figure>
+</div>
+</section>
+<section class="story">
+  <div class="story-head reveal"><h2>Fixing the top-plate sag</h2></div>
+  <div class="story-copy reveal">
+<p>Once the lift was assembled, the 1/16" aluminum top plate (380 × 455 mm, held only at its four corners) visibly sagged. A hand calc put the droop at 11.9 mm under 20 kg. The plate was already cut, so the fix had to reuse it and its bolt pattern and still clear the cross rods when the lift collapses.</p>
+<p>I designed a 35 × 40 mm L-section rib, printed in one piece in PA6-GF so there was no joint at mid-span, where the bending moment peaks. It bolts through the existing corner-block hardware. I chose glass-filled nylon for creep and heat resistance rather than stiffness: the same rib in PLA would still droop only 0.50 mm.</p>
+  </div>
+<div class="wide-block reveal">
+  <div class="bars" aria-label="Calculated mid-span droop under 20 kilograms">
+    <div class="bar-row"><span class="bar-name">Bare 1/16" plate</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-val">11.9 mm</span></div>
+    <div class="bar-row chosen"><span class="bar-name">With PA6-GF rib</span><span class="bar"><i style="--w:3.2%"></i></span><span class="bar-val">0.38 mm · 32×</span></div>
+  </div>
+  <p class="calc-note">Calculated by hand as a simply supported beam with the full load at mid-span: 4.4 MPa peak stress, a safety factor of 27, and 83 g of filament. <a href="Top_Plate_Rib_Calc.pdf" target="_blank" rel="noopener">See the calculation sheet (PDF) ↗</a></p>
+</div>
+</section>
+<section class="story">
+  <div class="story-head reveal"><h2>The project</h2></div>
+  <div class="story-copy reveal">
+<p>BagAlong was built by an 8-person team in Forge, Northeastern’s student hardware program. UWB sensors on the bag track a tag on the user’s phone, an ESP32 drives the motorized wheels to keep pace, and a Bluetooth web app switches between Follow, Raise, and Lower.</p>
+<p>All five subsystems (frame, electronics, scissor lift, lead screw, and wheels) were modeled together in one Onshape assembly.</p>
   </div>
 <div class="gallery fit reveal">
 <figure class="fig photo" style="--ar:0.7500">
@@ -82,32 +110,6 @@
   <figcaption>The BagAlong team with the prototype.</figcaption>
 </figure>
 </div>
-</section>
-<section class="story">
-  <div class="story-head reveal"><h2>How it works</h2></div>
-  <div class="story-copy reveal">
-<p>UWB sensors on the bag locate the tag, and an ESP32 drives the motorized wheels to keep pace with the user. The five subsystems (frame, electronics, scissor lift, lead screw, and wheels) were modeled together in one Onshape assembly.</p>
-  </div>
-</section>
-<section class="story">
-  <div class="story-head reveal"><h2>The scissor lift</h2></div>
-  <div class="story-copy reveal">
-<p>I owned the lift end to end: mechanism, frame, motor and torque selection, and electrical integration. A lead screw drives the scissor to raise 20 kg through 15 in.</p>
-<p>The arms are water-jetted aluminum pivoting on 6 mm and 12 mm linear rods, located by 3D-printed corner blocks and split clamp shaft collars.</p>
-  </div>
-<div class="gallery single reveal">
-<figure class="fig photo">
-  <div class="fig-plate"><img src="bagalong-lift.jpg" alt="Built scissor lift inside the BagAlong frame carrying a test load" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>The built lift inside the aluminum extrusion frame, carrying a test load.</figcaption>
-</figure>
-</div>
-</section>
-<section class="story">
-  <div class="story-head reveal"><h2>Fixing the sag</h2></div>
-  <div class="story-copy reveal">
-<p>Under the full load, the 1/16 in top plate sagged about 12 mm by hand calc. I sized a fix and bolted on a 3D-printed PA6-GF rib that makes the plate 32× stiffer without recutting it.</p>
-  </div>
-<a class="subproject reveal" href="fixing-the-sag.html"><span class="label">Sub-project write-up</span><strong>Fixing the Sag: 11.9 mm → 0.38 mm</strong><span class="subproject-go">Read the full analysis →</span></a>
 </section>
 </div>
 </div>
@@ -140,7 +142,7 @@
 </footer>
 
 <div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
-<script src="site.js?v=20261227d"></script>
+<script src="site.js?v=20261227e"></script>
 <script>
 (function () { var v = document.getElementById('bag-video'); if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } })();
 </script>
