@@ -1034,3 +1034,4 @@ h2.title{font-weight:700;font-size:clamp(30px,3.6vw,44px);letter-spacing:-.02em;
   .watch-main .impact{margin-top:16px}
 }
 .sound-btn{white-space:nowrap;flex:none}
+.cert{width:390px;min-width:0;flex:none}.cert > div{min-width:0}@media (max-width:860px){.cert{width:290px}}
