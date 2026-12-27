@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261227c">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261227d">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,10 +43,39 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
+    <svg class="hero-drawing" viewBox="0 0 800 800" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle class="draw" cx="400" cy="400" r="300" stroke-width="1.4" pathLength="1"/>
+      <circle class="draw d2" cx="400" cy="400" r="110" stroke-width="1.4" pathLength="1"/>
+      <circle class="draw d2" cx="400" cy="400" r="150" stroke-width=".8" pathLength="1"/>
+      <g>
+        <circle class="draw d3" cx="610" cy="400" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="548.5" cy="251.5" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="400" cy="190" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="251.5" cy="251.5" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="190" cy="400" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="251.5" cy="548.5" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="400" cy="610" r="18" stroke-width="1.2" pathLength="1"/>
+        <circle class="draw d3" cx="548.5" cy="548.5" r="18" stroke-width="1.2" pathLength="1"/>
+      </g>
+      <g class="fade" stroke-width=".9">
+        <path d="M60 400H740M400 60V740" stroke-dasharray="30 6 4 6"/>
+        <circle cx="400" cy="400" r="210" stroke-dasharray="30 6 4 6"/>
+        <path d="M100 392V36M700 392V36"/>
+        <path d="M112 54H354M446 54H688"/>
+        <path d="M100 54l14-5v10zM700 54l-14-5v10z" fill="currentColor" stroke="none"/>
+        <path d="M561 238L640 150H760"/>
+        <path d="M561 238l4-13 7 6z" fill="currentColor" stroke="none"/>
+      </g>
+      <g class="fade" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="1">
+        <text x="400" y="60" text-anchor="middle">Ø600</text>
+        <text x="648" y="140">8× Ø36 EQ SP</text>
+        <text x="418" y="232" font-size="14">PCD Ø420</text>
+      </g>
+    </svg>
     <div class="wrap hero-inner">
       <div>
         <h1>Stephen Quartarone</h1>
-        <p class="hero-lead">Mechanical engineering at Northeastern. Manufacturing tooling, mechanisms, robotics, and 3D-printed products, taken from CAD to finished hardware.</p>
+        <p class="hero-lead">Mechanical engineering student at Northeastern. I design and build manufacturing tooling, mechanisms, robots, and 3D-printed products, from CAD to finished hardware.</p>
       </div>
       <a class="btn btn--primary" href="tldr.html">The quick version <span class="arrow">→</span></a>
     </div>
@@ -56,30 +85,33 @@
   <section class="section" id="projects">
     <div class="wrap">
       <div class="section-head">
+        <div class="section-rule"><span class="num">01</span><span>Selected work</span><span class="rule"></span><span>06 projects</span></div>
         <h2 class="title">Projects</h2>
         <p class="section-intro">Six case studies. Each one covers the problem, the design, and the result.</p>
       </div>
 
       <div class="project-grid">
 
-        <a class="card card--feature reveal" href="dual-cavity.html">
+        <a class="card card--feature reveal ticks" href="dual-cavity.html">
           <div class="plate">
+            <span class="plate-id">P-<b>01</b></span>
             <img src="dual-thumb.jpg" alt="CAD render of the dual-cavity polyurethane mold on its rolling base">
             <span class="plate-open">Case study ↗</span>
           </div>
           <div class="card-body">
             <div class="org"><img class="org-logo" src="logo-globe.jpg" alt="Globe Composite Solutions"><span class="label">Globe Composite · 2026</span></div>
             <h3>Dual-Cavity Polyurethane Mold</h3>
-            <p class="card-summary">Designed a dual-cavity production mold to improve throughput, floor-space efficiency, and operator safety.</p>
+            <p class="card-summary">A new production mold that doubles output in the same floor space and makes demolding faster and safer.</p>
             <div class="metric-pair">
-              <div><strong>2×</strong><span>Production in the same floor space</span></div>
+              <div><strong>2×</strong><span>Output in the same floor space</span></div>
               <div><strong>≈ $600K</strong><span>Production rollout approved</span></div>
             </div>
           </div>
         </a>
 
-        <a class="card card--feature card--flip reveal" href="bagalong.html">
+        <a class="card card--feature card--flip reveal ticks" href="bagalong.html">
           <div class="plate photo">
+            <span class="plate-id">P-<b>02</b></span>
             <img src="bagalong-lift.jpg" alt="BagAlong with its side panel open, showing the scissor lift raising a payload" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -94,8 +126,9 @@
           </div>
         </a>
 
-        <a class="card reveal" href="swing-bolt.html">
+        <a class="card reveal ticks" href="swing-bolt.html">
           <div class="plate">
+            <span class="plate-id">P-<b>03</b></span>
             <img src="swing-thumb.png" alt="Swing bolt demold system installed on a production mold" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -107,21 +140,23 @@
           </div>
         </a>
 
-        <a class="card reveal" href="test-molds.html">
+        <a class="card reveal ticks" href="test-molds.html">
           <div class="plate">
+            <span class="plate-id">P-<b>04</b></span>
             <img src="test-thumb-redacted.png" alt="Redacted assembly drawing of the polyurethane test mold" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
           <div class="card-body">
             <div class="org"><img class="org-logo" src="logo-globe.jpg" alt="Globe Composite Solutions"><span class="label">Globe Composite · 2026</span></div>
             <h3>Polyurethane Test Molds</h3>
-            <p class="card-summary">Developed six production test molds and a complete rolling test system for daily material evaluation.</p>
+            <p class="card-summary">Six production test molds and a rolling test station, taken from concept to daily use.</p>
             <div class="metric"><strong>9 molds</strong><span>6 in daily use, 3 ready for ramp-up</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="warehouse-robot.html">
+        <a class="card reveal ticks" href="warehouse-robot.html">
           <div class="plate photo">
+            <span class="plate-id">P-<b>05</b></span>
             <img src="robot-thumb.jpg" alt="Render of the autonomous mobile robot with its scissor lift" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -133,8 +168,9 @@
           </div>
         </a>
 
-        <a class="card reveal" href="parallettes.html">
+        <a class="card reveal ticks" href="parallettes.html">
           <div class="plate photo">
+            <span class="plate-id">P-<b>06</b></span>
             <img src="white-parallettes.png" alt="White 3D-printed modular parallettes with a wooden handle" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -151,14 +187,15 @@
   </section>
 
   <!-- ===== WORKING ON ===== -->
-  <section class="section" id="working-on">
+  <section class="section section--band section--steel" id="working-on">
     <div class="wrap">
       <div class="section-head">
-        <h2 class="title">Working on <span class="live-badge"><i></i>In progress</span></h2>
+        <div class="section-rule"><span class="num">02</span><span>Working on</span><span class="rule"></span><span class="live"><i></i>In progress</span></div>
+        <h2 class="title">Working on</h2>
         <p class="section-intro">What I’m designing and building right now, from the hardware to the software that runs it.</p>
       </div>
 
-      <article class="wip reveal">
+      <article class="wip ticks reveal">
         <figure class="wip-media">
           <div class="stage">
             <span class="stage-tag">Simulated run</span>
@@ -196,8 +233,9 @@
   <!-- ===== ABOUT ===== -->
   <section class="section" id="about">
     <div class="wrap">
+      <div class="section-head section-head--rule"><div class="section-rule"><span class="num">03</span><span>About &amp; contact</span><span class="rule"></span></div></div>
       <div class="about-grid reveal">
-        <aside class="spec-card" aria-label="Profile summary">
+        <aside class="spec-card ticks" aria-label="Profile summary">
           <div class="spec-photo">
             <img src="headshot.jpg" alt="Stephen Quartarone headshot" width="400" height="400" loading="lazy">
             <span class="spec-tag">DETAIL A · SCALE 1:1</span>
@@ -213,16 +251,42 @@
 
         <div class="about-main">
           <h2 class="title">Stephen Quartarone</h2>
-          <p class="about-copy">I turn engineering problems into practical, well-designed solutions, from CAD and prototyping through manufacturing, testing, and implementation. I’m most energized by hands-on work and carrying ideas all the way through.</p>
+          <p class="about-copy">I’m a mechanical engineering student at Northeastern with a minor in aerospace. At Globe Composite Solutions I delivered 18 manufacturing projects with $657,438 in documented savings, and in Spring 2027 I join Instron as a custom product design co-op. I do my best work hands-on, from the first sketch to the finished part.</p>
           <div class="focus-list">
             <span class="chip">Mechanical Design</span><span class="chip">Manufacturing</span><span class="chip">Robotics</span>
             <span class="chip">Aerospace</span><span class="chip">Rapid Prototyping</span><span class="chip">3D Printing</span>
           </div>
+
+          <div class="about-contact" id="contact">
+            <h3>Let’s build something worth talking about.</h3>
+            <p class="contact-copy">I’m looking for mechanical design, manufacturing, aerospace, robotics, and product development roles.</p>
+            <div class="contact-list">
+              <div class="contact-row">
+              <span class="label">Email</span>
+              <a class="val" href="mailto:quartarone.s@northeastern.edu">quartarone.s@northeastern.edu</a>
+              <button class="copy-btn" type="button" data-copy="quartarone.s@northeastern.edu">Copy</button>
+            </div>
+          <a class="contact-row" href="https://www.linkedin.com/in/stephenquartarone/" target="_blank" rel="noopener">
+            <span class="label">LinkedIn</span><span class="val">/in/stephenquartarone</span><span class="go">↗</span>
+          </a>
+            </div>
+            <div class="closing-actions">
+              <a class="btn btn--primary" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
+              <a class="btn" href="#projects">View projects <span class="arrow">↑</span></a>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="certs-block reveal">
+    </div>
+  </section>
+
+  <!-- ===== CERTIFICATIONS ===== -->
+  <section class="section section--band section--warm" id="certifications">
+    <div class="wrap">
+      <div class="section-head section-head--rule"><div class="section-rule"><span class="num">04</span><span>Certifications</span><span class="rule"></span><span>03 issued</span></div></div>
+      <div class="certs-block certs-block--section reveal">
         <div class="certs-head">
-          <h3>Certifications</h3>
+          <p class="certs-intro">Three SOLIDWORKS associate certifications, issued by Dassault Systèmes in September 2025.</p>
           <div class="car-nav">
             <button type="button" class="car-btn" data-dir="-1" aria-label="Previous certificate">←</button>
             <button type="button" class="car-btn" data-dir="1" aria-label="Next certificate">→</button>
@@ -247,44 +311,23 @@
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="section" id="contact">
-    <div class="wrap">
-      <div class="contact-grid reveal">
-        <div>
-          <h2 class="title">Let’s build something worth talking about.</h2>
-          <p class="contact-copy">I’m interested in mechanical design, manufacturing, aerospace, robotics, and product-development opportunities.</p>
-          <div class="closing-actions">
-            <a class="btn btn--primary" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
-            <a class="btn" href="#projects">View projects <span class="arrow">↑</span></a>
-          </div>
-        </div>
-        <div class="contact-list">
-          <div class="contact-row">
-            <span class="label">Email</span>
-            <a class="val" href="mailto:quartarone.s@northeastern.edu">quartarone.s@northeastern.edu</a>
-            <button class="copy-btn" type="button" data-copy="quartarone.s@northeastern.edu">Copy</button>
-          </div>
-          <a class="contact-row" href="https://www.linkedin.com/in/stephenquartarone/" target="_blank" rel="noopener">
-            <span class="label">LinkedIn</span><span class="val">/in/stephenquartarone</span><span class="go">↗</span>
-          </a>
-          <a class="contact-row" href="resume.pdf" target="_blank" rel="noopener">
-            <span class="label">Résumé</span><span class="val">Open PDF</span><span class="go">↗</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
+    <div class="title-block">
+      <div><span class="label">Drawn by</span><strong>Stephen Quartarone</strong></div>
+      <div><span class="label">Title</span><strong>Engineering Portfolio</strong></div>
+      <div><span class="label">Org</span><strong>Northeastern University</strong></div>
+      <div><span class="label">Rev</span><strong>2026</strong></div>
+      <div><span class="label">Sheet</span><strong>1 of 8</strong></div>
+    </div>
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering</span><a href="#main">Back to top ↑</a></div>
   </div>
 </footer>
 
-<script src="site.js?v=20261227c"></script>
-<script src="insertpress.js?v=20261227c"></script>
+<div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
+<script src="site.js?v=20261227d"></script>
+<script src="insertpress.js?v=20261227d"></script>
 </body>
 </html>

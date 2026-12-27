@@ -626,3 +626,245 @@ main{counter-reset:fig}
   .sag-top .hero-fig{margin:0 0 16px}
   .sag-top .hero-fig .fig-plate img{max-height:380px}
 }
+
+/* =========================================================
+   Drafting details: grid paper, registration ticks, part tags,
+   rulers, figure numbers and the title block.
+   Kept faint and light grey so they sit behind the work.
+   ========================================================= */
+:root{
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --steel:#4a6278;
+  --grid-minor:rgba(40,50,60,.028);
+  --grid-major:rgba(40,50,60,.052);
+  --r:4px;
+  --r-sm:3px;
+}
+
+/* faint drafting grid behind everything */
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(var(--grid-major) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-major) 1px,transparent 1px),
+    linear-gradient(var(--grid-minor) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-minor) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
+  background-position:-1px -1px;
+}
+
+/* the circle drawing behind the hero, light grey */
+.hero{position:relative}
+.hero-drawing{
+  position:absolute;right:-90px;top:-120px;width:520px;height:520px;z-index:-1;pointer-events:none;
+  color:#8f989f;opacity:.2;
+}
+.hero-drawing .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s cubic-bezier(.6,.1,.2,1) forwards}
+.hero-drawing .d2{animation-delay:.3s}
+.hero-drawing .d3{animation-delay:.6s}
+.hero-drawing .fade{opacity:0;animation:fadein 1s ease 1.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fadein{to{opacity:1}}
+
+/* corner registration ticks: add .ticks to any box */
+.ticks{position:relative}
+.ticks::before{
+  content:"";position:absolute;inset:-1px;pointer-events:none;z-index:3;
+  --t:var(--tick-color,var(--steel));--s:var(--tick-size,12px);
+  background:
+    linear-gradient(var(--t),var(--t)) top left/var(--s) 1.5px no-repeat,
+    linear-gradient(var(--t),var(--t)) top left/1.5px var(--s) no-repeat,
+    linear-gradient(var(--t),var(--t)) top right/var(--s) 1.5px no-repeat,
+    linear-gradient(var(--t),var(--t)) top right/1.5px var(--s) no-repeat,
+    linear-gradient(var(--t),var(--t)) bottom left/var(--s) 1.5px no-repeat,
+    linear-gradient(var(--t),var(--t)) bottom left/1.5px var(--s) no-repeat,
+    linear-gradient(var(--t),var(--t)) bottom right/var(--s) 1.5px no-repeat,
+    linear-gradient(var(--t),var(--t)) bottom right/1.5px var(--s) no-repeat;
+  opacity:var(--tick-opacity,.85);transition:opacity .25s ease,inset .25s ease;
+}
+.card,.pager a{--tick-opacity:0;--tick-color:var(--accent);overflow:visible}
+.card:hover,.pager a:hover{--tick-opacity:1}
+.card:hover::before,.pager a:hover::before{inset:-6px}
+.wip,.spec-card{--tick-size:14px;overflow:visible}
+.wip .wip-media,.spec-card .spec-photo{overflow:hidden}
+
+/* technical labels in a drafting mono */
+.label,.eyebrow,.section-rule,.proj-no,.back,.plate-id,.plate-open,.fig-zoom,.title-block strong,
+.footer-note,.bom-head > div,.bom-item,.data caption,.data thead th,.calc thead th,.spec-table th,
+.stage-tag,.pager .dir,.brand-sub,.video-note{font-family:var(--mono)}
+.label{font-size:11px;font-weight:500;letter-spacing:.08em}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12px;font-weight:500;letter-spacing:.12em}
+.eyebrow::before{content:"";width:7px;height:7px;background:var(--accent);flex:none}
+.brand-sub{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.back{font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+.proj-no{font-size:12px;font-weight:500;letter-spacing:.08em}
+.proj-no b{color:var(--accent);font-weight:600}
+
+/* section rulers: number, name, tick ruler, count */
+.section-rule{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:14px;font-size:11.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.section-rule .num{color:var(--steel);font-weight:600}
+.section-rule .rule{
+  flex:1;height:9px;background:
+    linear-gradient(var(--line-2),var(--line-2)) center/100% 1px no-repeat,
+    repeating-linear-gradient(90deg,var(--line-2) 0 1px,transparent 1px 24px) center/100% 9px no-repeat;
+}
+.section-head--rule{margin-bottom:22px}
+.section-head .section-rule{flex-basis:100%;margin-bottom:12px}
+
+/* project cards: part tag, case-study tag */
+.card{border-radius:var(--r)}
+.plate-id{
+  position:absolute;left:0;top:0;z-index:2;padding:5px 10px;
+  background:var(--ink);color:#fff;font-size:11px;font-weight:600;letter-spacing:.08em;
+}
+.plate-id b{color:#ff8a7e;font-weight:600}
+.plate-open{
+  border-radius:0;background:var(--accent);color:#fff;box-shadow:none;
+  font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;
+}
+.metric strong,.metric-pair strong{color:var(--accent);font-weight:600}
+.metric,.metric-pair{border-top:1px dashed var(--line-2)}
+
+/* about: headshot detail tag */
+.spec-photo{position:relative}
+.spec-tag{
+  display:block;position:absolute;left:10px;bottom:10px;padding:3px 8px;
+  background:rgba(22,24,26,.78);color:#e7e9ea;font:500 10px var(--mono);letter-spacing:.1em;
+}
+
+/* case study: boxed title block, boxed results, numbered sections, figure numbers */
+.tb{gap:0;padding:0;border:1px solid var(--line-2);background:#fff;margin-top:22px}
+.tb > div{padding:13px 16px 15px;border-right:1px solid var(--line)}
+.tb > div:last-child{border-right:0}
+.impact{border:1px solid var(--line-2);background:#fff;padding:0;margin:0 0 6px}
+.impact > div{padding:18px 22px;border-left:1px solid var(--line)}
+.impact > div:first-child{padding-left:22px}
+.impact .label{color:var(--steel)}
+.impact strong{color:var(--accent);font-weight:600}
+.impact + .story{border-top:0}
+.watch-main .impact > div{padding:16px 16px}
+main{counter-reset:fig sec}
+.story{counter-increment:sec}
+.story-head::before{
+  content:counter(sec) ".0";display:inline-block;margin-bottom:10px;padding:2px 7px;
+  border:1px solid var(--line-2);background:#fff;color:var(--steel);
+  font:600 11px var(--mono);letter-spacing:.06em;
+}
+.fig{counter-increment:fig}
+.fig figcaption::before{content:"FIG. " counter(fig) "  ";font:600 11px var(--mono);letter-spacing:.08em;color:var(--accent);white-space:pre}
+.fig-plate,.video-frame,.cert-slide,.subproject,.sag-demo,.calc,.calc-card,.bars,.why,.option,.constraint-list li,
+.xsec-card,.tl-fig,.tl-meter,.sag-stat,.cost-details,.bom,.contact-list,.wip,.spec-card,.pager a,.pager .thumb{border-radius:var(--r)}
+
+/* footer title block */
+.site-footer{margin-top:8px;padding:0 0 34px}
+.title-block{display:grid;grid-template-columns:1.4fr 1.2fr 1.2fr .7fr .7fr;border:1px solid var(--line-2);background:#fff}
+.title-block > div{padding:12px 16px;border-right:1px solid var(--line);min-width:0}
+.title-block > div:last-child{border-right:0}
+.title-block .label{display:block;font-size:10px;margin-bottom:3px}
+.title-block strong{font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);overflow-wrap:anywhere}
+.footer-note{margin-top:12px;padding-top:0;border-top:0;font-size:11.5px;letter-spacing:.04em}
+
+/* cursor coordinate readout (wide screens only) */
+.coords{
+  position:fixed;left:16px;bottom:14px;z-index:40;display:none;gap:12px;padding:6px 10px;
+  border:1px solid var(--line);background:rgba(255,255,255,.88);
+  font:500 10.5px var(--mono);letter-spacing:.06em;color:var(--ink-3);pointer-events:none;font-variant-numeric:tabular-nums;
+}
+.coords b{color:var(--steel);font-weight:500}
+@media (pointer:fine) and (min-width:1460px){.coords{display:flex}}
+
+/* TLDR and pager labels */
+.bom-item{color:var(--accent);font-weight:600}
+.pager .dir{color:var(--steel)}
+
+@media (max-width:1080px){
+  .title-block{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .title-block > div:nth-child(3){border-right:0}
+  .title-block > div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+}
+@media (max-width:860px){
+  .hero-drawing{width:380px;height:380px;right:-170px;top:-90px;opacity:.14}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb > div:nth-child(2){border-right:0}
+  .tb > div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .impact > div,.impact > div:first-child{padding:14px 18px;border-left:0;border-top:1px solid var(--line)}
+  .impact > div:first-child{border-top:0}
+  .title-block{grid-template-columns:1fr 1fr}
+  .title-block > div{border-bottom:1px solid var(--line)}
+  .title-block > div:nth-child(3){border-right:1px solid var(--line)}
+  .title-block > div:nth-child(2n){border-right:0}
+  .title-block > div:last-child{grid-column:1/-1;border-bottom:0}
+  .spec-tag{display:none}
+}
+@media (max-width:520px){
+  .tb{grid-template-columns:1fr}
+  .tb > div{border-right:0;border-bottom:1px solid var(--line)}
+  .tb > div:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-drawing .draw{stroke-dashoffset:0}
+  .hero-drawing .fade{opacity:1}
+}
+@media print{body::before,.coords,.hero-drawing{display:none}}
+.hero{overflow-x:clip}
+.hero-drawing{right:-60px;top:-90px;width:500px;height:500px;color:#9aa3aa;opacity:.42}
+@media (max-width:860px){.hero-drawing{width:340px;height:340px;right:-150px;top:-70px;opacity:.3}}
+
+/* =========================================================
+   Separation and colour
+   ========================================================= */
+:root{
+  --steel-tint:rgba(74,98,120,.06);
+  --warm-tint:rgba(169,50,41,.035);
+  --band:rgba(74,98,120,.04);
+}
+
+/* a thin red rule across the top of every page */
+.site-header{border-top:3px solid var(--accent)}
+
+/* home: full-width tinted bands for Working On and Certifications */
+.section--band{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.section--band + .section{border-top:0}
+.section--steel{background:var(--steel-tint)}
+.section--warm{background:var(--warm-tint)}
+.section--band .wip,.section--band .cert-slide{box-shadow:0 10px 30px -22px rgba(20,30,40,.35)}
+
+/* section tags and rulers pick up colour */
+.section-rule .num{color:var(--accent)}
+.story-head::before{background:var(--steel);border-color:var(--steel);color:#fff}
+
+/* case studies: every other section on a faint full-width band */
+.story:nth-child(even of .story){
+  border-top-color:transparent;background:var(--band);
+  box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);
+}
+.story:nth-child(even of .story) + .story{border-top-color:transparent}
+.watch-main .story:nth-child(even of .story){background:none;box-shadow:none;clip-path:none;border-top-color:var(--line)}
+.watch-main .story:nth-child(even of .story) + .story{border-top-color:var(--line)}
+
+/* title block and results carry a coloured strip */
+.tb{border-top:3px solid var(--steel)}
+.impact{border-top:3px solid var(--accent)}
+
+/* skill chips in a soft steel tint */
+.focus-list .chip{background:var(--steel-tint);border-color:transparent;color:#34495c;font-weight:600}
+
+/* about + contact in one section */
+.about-grid{align-items:start}
+.about-main{padding-top:6px}
+.about-contact{margin-top:28px;padding-top:24px;border-top:1px dashed var(--line-2)}
+.about-contact h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.about-contact .contact-copy{margin-top:6px;font-size:16.5px}
+.about-contact .contact-list{margin-top:16px;max-width:560px}
+.about-contact .contact-row .label{color:var(--steel)}
+.about-contact .closing-actions{margin-top:16px}
+
+/* certifications section */
+.certs-block--section{margin-top:0}
+.certs-head h2.title{margin:0}
+@media (max-width:860px){
+  .about-main{padding-top:0}
+  .about-contact .contact-list{max-width:none}
+}
+@media (max-width:1080px){.stage{aspect-ratio:16/9;max-height:460px}}
+.certs-intro{font-size:16.5px;color:var(--ink-2)}

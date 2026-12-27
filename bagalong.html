@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261227c">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261227d">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -59,8 +59,7 @@
 </section>
 <div class="watch">
 <aside class="watch-video" aria-label="BagAlong demo video">
-  <div class="video-frame"><video id="bag-video" autoplay muted loop playsinline controls preload="auto" poster="bagalong-demo-poster.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
-  <div class="watch-bar"><span class="video-note">BagAlong demo · plays as you scroll</span><button type="button" class="sound-btn" id="bag-sound" aria-pressed="false">Sound on</button></div>
+  <div class="video-frame"><video id="bag-video" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-label="BagAlong demo animation" poster="bagalong-demo-poster.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
 </aside>
 <div class="watch-main">
 <section class="impact reveal" aria-label="Key results">
@@ -114,11 +113,11 @@
 </div>
 
 <nav class="pager" aria-label="More projects">
-  <a class="prev" href="dual-cavity.html">
+  <a class="prev ticks" href="dual-cavity.html">
     <span class="thumb"><img src="dual-thumb.jpg" alt="" loading="lazy"></span>
     <span><span class="label dir">← Previous · P-01</span><strong>Dual-Cavity Polyurethane Mold</strong></span>
   </a>
-  <a class="next" href="swing-bolt.html">
+  <a class="next ticks" href="swing-bolt.html">
     <span class="thumb"><img src="swing-thumb.png" alt="" loading="lazy"></span>
     <span><span class="label dir">Next → · P-03</span><strong>Swing Bolt Demold System</strong></span>
   </a>
@@ -129,22 +128,21 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
+    <div class="title-block">
+      <div><span class="label">Drawn by</span><strong>Stephen Quartarone</strong></div>
+      <div><span class="label">Title</span><strong>Engineering Portfolio</strong></div>
+      <div><span class="label">Org</span><strong>Northeastern University</strong></div>
+      <div><span class="label">Rev</span><strong>2026</strong></div>
+      <div><span class="label">Sheet</span><strong>4 of 8</strong></div>
+    </div>
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering</span><a href="#main">Back to top ↑</a></div>
   </div>
 </footer>
 
-<script src="site.js?v=20261227c"></script>
+<div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
+<script src="site.js?v=20261227d"></script>
 <script>
-(function () {
-  var v = document.getElementById('bag-video'), b = document.getElementById('bag-sound');
-  if (!v) return;
-  var p = v.play(); if (p && p.catch) p.catch(function () {});
-  b.addEventListener('click', function () {
-    v.muted = !v.muted; if (!v.muted) v.play();
-    b.textContent = v.muted ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(!v.muted));
-  });
-  v.addEventListener('volumechange', function () { b.textContent = v.muted ? 'Sound on' : 'Sound off'; });
-})();
+(function () { var v = document.getElementById('bag-video'); if (v) { v.muted = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } })();
 </script>
 </body>
 </html>
