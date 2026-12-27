@@ -122,4 +122,46 @@
       }
     });
   });
+
+  /* ---- carousel (certifications) ---- */
+  document.querySelectorAll('.carousel').forEach(function (track) {
+    var block = track.closest('.certs-block') || track.parentElement;
+    var slides = Array.prototype.slice.call(track.children);
+    var dotsBox = block.querySelector('.car-dots');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var dots = slides.map(function (_, i) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.className = 'car-dot'; d.setAttribute('aria-label', 'Go to certificate ' + (i + 1));
+      d.addEventListener('click', function () { go(i); });
+      if (dotsBox) { dotsBox.appendChild(d); dotsBox.removeAttribute('aria-hidden'); }
+      return d;
+    });
+    function current() {
+      var best = 0, dist = Infinity;
+      slides.forEach(function (sl, i) {
+        var dd = Math.abs(sl.offsetLeft - track.offsetLeft - track.scrollLeft);
+        if (dd < dist) { dist = dd; best = i; }
+      });
+      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = slides.length - 1;
+      return best;
+    }
+    function go(i) {
+      i = (i + slides.length) % slides.length;
+      track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    }
+    function mark() { var c = current(); dots.forEach(function (d, i) { d.classList.toggle('on', i === c); }); }
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    block.querySelectorAll('.car-btn').forEach(function (b) {
+      b.addEventListener('click', function () { go(current() + parseInt(b.getAttribute('data-dir'), 10)); });
+    });
+    track.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    var paused = false, timer = null;
+    ['mouseenter', 'focusin', 'touchstart'].forEach(function (ev) { block.addEventListener(ev, function () { paused = true; }, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (ev) { block.addEventListener(ev, function () { paused = false; }); });
+    if (!reduce) timer = setInterval(function () { if (!paused && !document.hidden) go(current() + 1); }, 4500);
+    mark();
+  });
 })();

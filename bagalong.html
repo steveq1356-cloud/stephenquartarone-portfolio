@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261227c">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 <section class="case-hero">
   <div class="crumbs">
     <a class="back" href="index.html#projects"><span class="arrow">←</span> All projects</a>
-    <span class="proj-no">PROJECT <b>P-02</b> / 07</span>
+    <span class="proj-no">PROJECT <b>P-02</b> / 06</span>
   </div>
   <p class="eyebrow">Forge · Mechanical design · Robotics</p>
   <h1>BagAlong — Autonomous Tag-Along Bag</h1>
@@ -59,7 +59,7 @@
 </section>
 <div class="watch">
 <aside class="watch-video" aria-label="BagAlong demo video">
-  <div class="video-frame"><video id="bag-video" autoplay muted loop playsinline controls preload="auto" poster="bagalong-closed.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
+  <div class="video-frame"><video id="bag-video" autoplay muted loop playsinline controls preload="auto" poster="bagalong-demo-poster.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
   <div class="watch-bar"><span class="video-note">BagAlong demo · plays as you scroll</span><button type="button" class="sound-btn" id="bag-sound" aria-pressed="false">Sound on</button></div>
 </aside>
 <div class="watch-main">
@@ -73,12 +73,12 @@
   <div class="story-copy reveal">
 <p>BagAlong was built by an 8-person team in Forge, Northeastern’s student hardware program. The bag follows a UWB tag on the user’s phone, and a Bluetooth web app switches it between Follow, Raise, and Lower. I owned the scissor lift.</p>
   </div>
-<div class="gallery reveal">
-<figure class="fig photo">
+<div class="gallery fit reveal">
+<figure class="fig photo" style="--ar:0.7500">
   <div class="fig-plate"><img src="bagalong-closed.jpg" alt="BagAlong closed, standing in a hallway" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
   <figcaption>The finished bag, panels closed.</figcaption>
 </figure>
-<figure class="fig photo">
+<figure class="fig photo" style="--ar:1.5004">
   <div class="fig-plate"><img src="bagalong-team.jpg" alt="The BagAlong team standing behind the finished bag" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
   <figcaption>The BagAlong team with the prototype.</figcaption>
 </figure>
@@ -114,11 +114,11 @@
 </div>
 
 <nav class="pager" aria-label="More projects">
-  <a class="prev ticks" href="dual-cavity.html">
+  <a class="prev" href="dual-cavity.html">
     <span class="thumb"><img src="dual-thumb.jpg" alt="" loading="lazy"></span>
     <span><span class="label dir">← Previous · P-01</span><strong>Dual-Cavity Polyurethane Mold</strong></span>
   </a>
-  <a class="next ticks" href="swing-bolt.html">
+  <a class="next" href="swing-bolt.html">
     <span class="thumb"><img src="swing-thumb.png" alt="" loading="lazy"></span>
     <span><span class="label dir">Next → · P-03</span><strong>Swing Bolt Demold System</strong></span>
   </a>
@@ -133,7 +133,7 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
+<script src="site.js?v=20261227c"></script>
 <script>
 (function () {
   var v = document.getElementById('bag-video'), b = document.getElementById('bag-sound');

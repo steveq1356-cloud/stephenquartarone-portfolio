@@ -22,8 +22,8 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=20261227c">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -43,35 +43,27 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-
-    <div class="wrap">
-      <p class="eyebrow">Mechanical Engineering Portfolio</p>
-      <h1>Stephen Quartarone</h1>
-      <div class="hero-row">
-        <p class="hero-lead">Engineering projects in manufacturing, mechanical design, robotics, and 3D printing, taken from CAD to finished hardware.</p>
-        <div class="hero-actions">
-          <a class="btn btn--primary" href="tldr.html">The quick version <span class="arrow">→</span></a>
-        </div>
+    <div class="wrap hero-inner">
+      <div>
+        <h1>Stephen Quartarone</h1>
+        <p class="hero-lead">Mechanical engineering at Northeastern. Manufacturing tooling, mechanisms, robotics, and 3D-printed products, taken from CAD to finished hardware.</p>
       </div>
+      <a class="btn btn--primary" href="tldr.html">The quick version <span class="arrow">→</span></a>
     </div>
   </section>
 
   <!-- ===== PROJECTS ===== -->
   <section class="section" id="projects">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-rule"><span class="num">01</span><span>Selected work</span><span class="rule"></span><span>07 projects</span></div>
-        <div class="section-head-row">
-          <h2 class="title">View my favorite works</h2>
-          <p class="section-intro">Each project opens into a full case study covering the problem, design process, manufacturing, analysis, and result.</p>
-        </div>
+      <div class="section-head">
+        <h2 class="title">Projects</h2>
+        <p class="section-intro">Six case studies. Each one covers the problem, the design, and the result.</p>
       </div>
 
       <div class="project-grid">
 
         <a class="card card--feature reveal" href="dual-cavity.html">
           <div class="plate">
-            <span class="plate-id">P-<b>01</b></span>
             <img src="dual-thumb.jpg" alt="CAD render of the dual-cavity polyurethane mold on its rolling base">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -88,7 +80,6 @@
 
         <a class="card card--feature card--flip reveal" href="bagalong.html">
           <div class="plate photo">
-            <span class="plate-id">P-<b>02</b></span>
             <img src="bagalong-lift.jpg" alt="BagAlong with its side panel open, showing the scissor lift raising a payload" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -105,7 +96,6 @@
 
         <a class="card reveal" href="swing-bolt.html">
           <div class="plate">
-            <span class="plate-id">P-<b>03</b></span>
             <img src="swing-thumb.png" alt="Swing bolt demold system installed on a production mold" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -119,7 +109,6 @@
 
         <a class="card reveal" href="test-molds.html">
           <div class="plate">
-            <span class="plate-id">P-<b>04</b></span>
             <img src="test-thumb-redacted.png" alt="Redacted assembly drawing of the polyurethane test mold" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -133,7 +122,6 @@
 
         <a class="card reveal" href="warehouse-robot.html">
           <div class="plate photo">
-            <span class="plate-id">P-<b>05</b></span>
             <img src="robot-thumb.jpg" alt="Render of the autonomous mobile robot with its scissor lift" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
@@ -141,37 +129,20 @@
             <div class="org"><img class="org-logo" src="logo-northeastern.png" alt="Northeastern University"><span class="label">Northeastern · Spring 2025</span></div>
             <h3>Autonomous Mobile Robot</h3>
             <p class="card-summary">Designed and iterated a 3D-printed scissor-lift system for an autonomous warehouse robot.</p>
+            <div class="metric"><span>Rack-and-pinion scissor lift · line tracking · ultrasonic sensing</span></div>
           </div>
         </a>
 
-        <a class="card reveal" href="wire-saw.html">
-          <div class="plate">
-            <span class="plate-id">P-<b>06</b></span>
-            <img src="wire-thumb.jpg" alt="CAD model of the PVC containment enclosure frame around the workpiece" loading="lazy">
-            <span class="plate-open">Case study ↗</span>
-          </div>
-          <div class="card-body">
-            <div class="org"><img class="org-logo" src="logo-ess.png" alt="Engineered Syntactic Systems"><span class="label">Engineered Syntactic · 2026</span></div>
-            <h3>Wire Saw Containment Enclosure</h3>
-            <p class="card-summary">Created a rapid, low-cost enclosure to eliminate an airborne dust hazard during a critical repair.</p>
-            <div class="metric"><strong>26 × 20 × 29 ft</strong><span>Saw too big to enclose, so I enclosed only the part</span></div>
-          </div>
-        </a>
-
-        <a class="card card--feature card--flip reveal" href="parallettes.html">
+        <a class="card reveal" href="parallettes.html">
           <div class="plate photo">
-            <span class="plate-id">P-<b>07</b></span>
             <img src="white-parallettes.png" alt="White 3D-printed modular parallettes with a wooden handle" loading="lazy">
             <span class="plate-open">Case study ↗</span>
           </div>
           <div class="card-body">
-            <div class="org"><span class="mark" aria-hidden="true">SQ</span><span class="label">Personal project · 2026</span></div>
+            <div class="org"><span class="label">Personal project · 2026</span></div>
             <h3>Parallette Gym Equipment</h3>
             <p class="card-summary">3D-printed calisthenics parallettes I designed, checked in ANSYS, train on every week, and sell.</p>
-            <div class="metric-pair">
-              <div><strong>&gt; 20</strong><span>Safety factor in FEA</span></div>
-              <div><strong>10 sets</strong><span>Sold directly to customers</span></div>
-            </div>
+            <div class="metric"><strong>10 sets</strong><span>Sold, with a safety factor over 20 in FEA</span></div>
           </div>
         </a>
 
@@ -182,18 +153,14 @@
   <!-- ===== WORKING ON ===== -->
   <section class="section" id="working-on">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-rule"><span class="num">02</span><span>Working on</span><span class="rule"></span><span class="live"><i></i>In progress</span></div>
-        <div class="section-head-row">
-          <h2 class="title">Working On</h2>
-          <p class="section-intro">What I’m designing and building right now, from the hardware to the software that runs it.</p>
-        </div>
+      <div class="section-head">
+        <h2 class="title">Working on <span class="live-badge"><i></i>In progress</span></h2>
+        <p class="section-intro">What I’m designing and building right now, from the hardware to the software that runs it.</p>
       </div>
 
       <article class="wip reveal">
         <figure class="wip-media">
           <div class="stage">
-            <span class="plate-id">WIP-<b>01</b></span>
             <span class="stage-tag">Simulated run</span>
             <canvas id="ip-canvas" role="img" aria-label="Animated drawing of InsertPress picking brass inserts from a tray and pressing them into four different printed parts"></canvas>
           </div>
@@ -229,10 +196,6 @@
   <!-- ===== ABOUT ===== -->
   <section class="section" id="about">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-rule"><span class="num">03</span><span>About me</span><span class="rule"></span></div>
-      </div>
-
       <div class="about-grid reveal">
         <aside class="spec-card" aria-label="Profile summary">
           <div class="spec-photo">
@@ -258,23 +221,28 @@
         </div>
       </div>
       <div class="certs-block reveal">
-        <p class="label certs-title">Certifications</p>
-        <div class="certs" aria-label="Certifications">
-          <div class="certs-track">
-          <div class="cert"><img class="cert-img" src="cert-cad-design.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS CAD Design Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-J4NAUPSZGM</small></div></div>
-          <div class="cert"><img class="cert-img" src="cert-additive.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Additive Manufacturing Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-58PBR4JMYU</small></div></div>
-          <div class="cert"><img class="cert-img" src="cert-sustainability.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Sustainability Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-ZB7AYM3X4F</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-cad-design.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS CAD Design Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-J4NAUPSZGM</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-additive.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Additive Manufacturing Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-58PBR4JMYU</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-sustainability.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Sustainability Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-ZB7AYM3X4F</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-cad-design.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS CAD Design Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-J4NAUPSZGM</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-additive.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Additive Manufacturing Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-58PBR4JMYU</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-sustainability.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Sustainability Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-ZB7AYM3X4F</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-cad-design.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS CAD Design Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-J4NAUPSZGM</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-additive.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Additive Manufacturing Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-58PBR4JMYU</small></div></div>
-          <div class="cert" aria-hidden="true"><img class="cert-img" src="cert-sustainability.jpg" alt="" width="56" height="56"><div><strong>SOLIDWORKS Sustainability Associate</strong><span>Dassault Systèmes · Sep 2025</span><small>Credential C-ZB7AYM3X4F</small></div></div>
+        <div class="certs-head">
+          <h3>Certifications</h3>
+          <div class="car-nav">
+            <button type="button" class="car-btn" data-dir="-1" aria-label="Previous certificate">←</button>
+            <button type="button" class="car-btn" data-dir="1" aria-label="Next certificate">→</button>
           </div>
         </div>
+        <div class="carousel" role="region" aria-label="Certifications" tabindex="0">
+          <figure class="cert-slide">
+            <div class="fig-plate"><img src="cert-cad-design-full.jpg" alt="SOLIDWORKS CAD Design Associate certificate from Dassault Systèmes" loading="lazy" width="1286" height="909"></div>
+            <figcaption><strong>SOLIDWORKS CAD Design Associate</strong><span>Dassault Systèmes · Sep 4, 2025</span><span class="cred">Credential C-J4NAUPSZGM</span></figcaption>
+          </figure>
+          <figure class="cert-slide">
+            <div class="fig-plate"><img src="cert-additive-full.jpg" alt="SOLIDWORKS Additive Manufacturing Associate certificate from Dassault Systèmes" loading="lazy" width="1286" height="909"></div>
+            <figcaption><strong>SOLIDWORKS Additive Manufacturing Associate</strong><span>Dassault Systèmes · Sep 10, 2025</span><span class="cred">Credential C-58PBR4JMYU</span></figcaption>
+          </figure>
+          <figure class="cert-slide">
+            <div class="fig-plate"><img src="cert-sustainability-full.jpg" alt="SOLIDWORKS Sustainability Associate certificate from Dassault Systèmes" loading="lazy" width="1286" height="909"></div>
+            <figcaption><strong>SOLIDWORKS Sustainability Associate</strong><span>Dassault Systèmes · Sep 10, 2025</span><span class="cred">Credential C-ZB7AYM3X4F</span></figcaption>
+          </figure>
+        </div>
+        <div class="car-dots" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -282,9 +250,6 @@
   <!-- ===== CONTACT ===== -->
   <section class="section" id="contact">
     <div class="wrap">
-      <div class="section-head reveal">
-        <div class="section-rule"><span class="num">04</span><span>Contact me</span><span class="rule"></span></div>
-      </div>
       <div class="contact-grid reveal">
         <div>
           <h2 class="title">Let’s build something worth talking about.</h2>
@@ -319,7 +284,7 @@
   </div>
 </footer>
 
-<script src="site.js"></script>
-<script src="insertpress.js"></script>
+<script src="site.js?v=20261227c"></script>
+<script src="insertpress.js?v=20261227c"></script>
 </body>
 </html>

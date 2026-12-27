@@ -8,7 +8,6 @@ Included project pages:
 - Swing Bolt Demold System
 - Autonomous Mobile Robot
 - Polyurethane Test Molds
-- Temporary Wire Saw Containment Enclosure
 - Parallette Gym Equipment
 
 Working On (homepage section):
