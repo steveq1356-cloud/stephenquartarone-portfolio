@@ -4,6 +4,7 @@ Open `index.html` to preview the website.
 
 Included project pages:
 - Dual-Cavity Polyurethane Mold
+- BagAlong Autonomous Tag-Along Bag
 - Swing Bolt Demold System
 - Polyurethane Mold Extension System
 - Polyurethane Test Molds
