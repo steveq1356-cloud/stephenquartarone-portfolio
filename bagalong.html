@@ -57,12 +57,12 @@
     <div><span class="label">Tools &amp; skills</span><strong>Onshape · Mechanism design · Water jet · 3D printing</strong></div>
   </div>
 </section>
-<div class="hero-fig reveal">
-<figure class="fig photo">
-  <div class="fig-plate"><img src="bagalong-lift.jpg" alt="BagAlong with its side panel open, showing the scissor lift raising a payload"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>BagAlong with its side panel open, showing the scissor lift carrying a test load.</figcaption>
-</figure>
-</div>
+<div class="watch">
+<aside class="watch-video" aria-label="BagAlong demo video">
+  <div class="video-frame"><video id="bag-video" autoplay muted loop playsinline controls preload="auto" poster="bagalong-closed.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
+  <div class="watch-bar"><span class="video-note">BagAlong demo · plays as you scroll</span><button type="button" class="sound-btn" id="bag-sound" aria-pressed="false">Sound on</button></div>
+</aside>
+<div class="watch-main">
 <section class="impact reveal" aria-label="Key results">
   <div><span class="label">Payload</span><strong>20 kg</strong><span>Raised by the scissor lift</span></div>
   <div><span class="label">Travel</span><strong>15 in</strong><span>From lowered to raised</span></div>
@@ -89,8 +89,6 @@
   <div class="story-copy reveal">
 <p>UWB sensors on the bag locate the tag, and an ESP32 drives the motorized wheels to keep pace with the user. The five subsystems (frame, electronics, scissor lift, lead screw, and wheels) were modeled together in one Onshape assembly.</p>
   </div>
-<div class="wide-block reveal"><div class="video-frame"><video controls playsinline preload="metadata" poster="bagalong-closed.jpg"><source src="bagalong-demo.mp4" type="video/mp4"></video></div>
-<p class="video-note">BagAlong demo.</p></div>
 </section>
 <section class="story">
   <div class="story-head reveal"><h2>The scissor lift</h2></div>
@@ -98,14 +96,22 @@
 <p>I owned the lift end to end: mechanism, frame, motor and torque selection, and electrical integration. A lead screw drives the scissor to raise 20 kg through 15 in.</p>
 <p>The arms are water-jetted aluminum pivoting on 6 mm and 12 mm linear rods, located by 3D-printed corner blocks and split clamp shaft collars.</p>
   </div>
+<div class="gallery single reveal">
+<figure class="fig photo">
+  <div class="fig-plate"><img src="bagalong-lift.jpg" alt="Built scissor lift inside the BagAlong frame carrying a test load" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
+  <figcaption>The built lift inside the aluminum extrusion frame, carrying a test load.</figcaption>
+</figure>
+</div>
 </section>
 <section class="story">
   <div class="story-head reveal"><h2>Fixing the sag</h2></div>
   <div class="story-copy reveal">
-<p>Under the full load, the 1/16 in top plate sagged about 12 mm. I calculated a fix and bolted on a 3D-printed PA6-GF rib that made the plate 32× stiffer without recutting it.</p>
+<p>Under the full load, the 1/16 in top plate sagged about 12 mm by hand calc. I sized a fix and bolted on a 3D-printed PA6-GF rib that makes the plate 32× stiffer without recutting it.</p>
   </div>
 <a class="subproject reveal" href="fixing-the-sag.html"><span class="label">Sub-project write-up</span><strong>Fixing the Sag: 11.9 mm → 0.38 mm</strong><span class="subproject-go">Read the full analysis →</span></a>
 </section>
+</div>
+</div>
 
 <nav class="pager" aria-label="More projects">
   <a class="prev ticks" href="dual-cavity.html">
@@ -128,5 +134,17 @@
 </footer>
 
 <script src="site.js"></script>
+<script>
+(function () {
+  var v = document.getElementById('bag-video'), b = document.getElementById('bag-sound');
+  if (!v) return;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+  b.addEventListener('click', function () {
+    v.muted = !v.muted; if (!v.muted) v.play();
+    b.textContent = v.muted ? 'Sound on' : 'Sound off'; b.setAttribute('aria-pressed', String(!v.muted));
+  });
+  v.addEventListener('volumechange', function () { b.textContent = v.muted ? 'Sound on' : 'Sound off'; });
+})();
+</script>
 </body>
 </html>
