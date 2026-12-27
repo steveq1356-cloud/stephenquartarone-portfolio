@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5W7C1K97H4"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5W7C1K97H4');
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fixing the Sag - BagAlong Scissor Lift - Stephen Quartarone</title>
+<meta name="description" content="Stiffening a 1/16 in aluminum top plate with a 3D-printed PA6-GF rib: 11.9 mm of sag down to 0.38 mm, 32x stiffer for 83 g of filament.">
+<meta name="theme-color" content="#f5f4ef">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fixing the Sag - Stephen Quartarone">
+<meta property="og:description" content="Stiffening a 1/16 in aluminum top plate with a 3D-printed PA6-GF rib: 11.9 mm of sag down to 0.38 mm, 32x stiffer for 83 g of filament.">
+<meta property="og:url" content="https://stephenquartarone.com/fixing-the-sag.html">
+<meta property="og:image" content="https://stephenquartarone.com/bagalong-lift.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Primary">
+    <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span></a>
+    <div class="nav-links">
+      <a href="index.html#about">About</a>
+      <a href="tldr.html">TLDR</a>
+    </div>
+  </nav>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+<section class="case-hero sag-hero">
+  <div class="crumbs">
+    <a class="back" href="bagalong.html"><span class="arrow">←</span> BagAlong</a>
+    <span class="proj-no">P-02 · <b>Sub-project</b></span>
+  </div>
+  <p class="eyebrow">BagAlong · Forge · Scissor Lift Subsystem</p>
+  <h1>Fixing the Sag</h1>
+  <p class="case-subtitle">Stiffening a 1/16" aluminum top plate with a printed PA6-GF rib.</p>
+  <div class="sag-stat reveal" aria-label="Calculated droop under 20 kg dropped from 11.9 millimeters to 0.38 millimeters">
+    <div class="sag-stat-num" aria-hidden="true"><span class="from">11.9 mm</span><span class="to-arrow">→</span><span class="to"><b data-count-from="11.9" data-count-to="0.38">0.38</b> mm</span></div>
+    <p>32× stiffer for 83 g of filament</p>
+  </div>
+</section>
+
+<div class="hero-fig reveal">
+<figure class="fig photo">
+  <div class="fig-plate"><img src="bagalong-lift.jpg" alt="The BagAlong scissor lift inside its frame, with the top plate carrying a test load"><span class="fig-zoom">Click to enlarge</span></div>
+  <figcaption>The finished scissor lift. The top plate spans the four corner blocks at the top of the lift.</figcaption>
+</figure>
+</div>
+
+<section class="story">
+  <div class="story-head reveal"><h2>The problem</h2></div>
+  <div class="story-copy reveal">
+<p>After the lift was machined and assembled, I loaded the top plate and it visibly sagged. The plate is 1/16" aluminum, 380 × 455 mm, held only at four corner blocks, so the whole middle bridges on a thin sheet.</p>
+<p>A hand calc put the droop at about <strong>12 mm under the full 20 kg</strong>. That is enough to make the lift feel unstable and to load the corner bolts unevenly.</p>
+  </div>
+  <div class="wide-block sag-demo reveal">
+    <div class="sag-demo-bar">
+      <div class="seg" role="group" aria-label="Configuration">
+        <button type="button" class="on" data-mode="bare">Bare plate</button>
+        <button type="button" data-mode="rib">With PA6-GF rib</button>
+      </div>
+      <label class="sag-load">Load <input id="sag-load" type="range" min="0" max="20" step="0.5" value="20"> <output id="sag-kg">20 kg</output></label>
+      <div class="sag-read"><span class="label">Mid-span droop</span><strong id="sag-mm">11.9 mm</strong></div>
+    </div>
+    <svg id="sag-svg" viewBox="0 0 680 160" role="img" aria-label="Side view of the top plate between two corner blocks, deflecting under the selected load">
+      <rect x="40" y="70" width="26" height="70" rx="3" class="blk"/>
+      <rect x="614" y="70" width="26" height="70" rx="3" class="blk"/>
+      <path id="sag-rib" class="rib" d=""/>
+      <path id="sag-plate" class="plate" d="M53 70 Q340 70 627 70"/>
+      <g id="sag-loadg">
+        <rect id="sag-box" x="310" y="40" width="60" height="30" rx="3" class="load"/>
+        <text id="sag-boxt" x="340" y="60" text-anchor="middle" class="loadt">20 kg</text>
+      </g>
+    </svg>
+    <p class="sag-note">Side view, 380 mm between corner blocks. Vertical scale exaggerated 3×. Droop scales linearly with load.</p>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>Constraints</h2></div>
+  <div class="story-copy reveal">
+<p>The textbook fix is a thicker plate. Plate stiffness scales with t³, so 1/8" would be 8× stiffer. But the plate was already cut, and re-running it wasn’t in the budget.</p>
+  </div>
+  <ul class="wide-block constraint-list reveal">
+    <li><b>01</b>Keep the existing plate</li>
+    <li><b>02</b>Use the existing bolt pattern</li>
+    <li><b>03</b>Clear the cross rods when the lift fully collapses</li>
+  </ul>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>Options considered</h2></div>
+  <div class="story-copy reveal">
+<p>Four ways to add stiffness without replacing the plate.</p>
+  </div>
+  <div class="wide-block options reveal">
+    <article class="option"><span class="tag no">Rejected</span><h3>Waterjet X-brace</h3><p>Flat bars bend about their weak axis and add almost nothing. The same bar on edge is 64× stiffer, which pointed me toward a tall rib.</p></article>
+    <article class="option"><span class="tag no">Rejected</span><h3>Welding</h3><p>1/16" aluminum burns through easily, and the heat would warp the plate.</p></article>
+    <article class="option"><span class="tag maybe">Viable</span><h3>Aluminum angle</h3><p>Store-bought, but limited in height and awkward around the existing blocks.</p></article>
+    <article class="option chosen"><span class="tag yes">Chosen</span><h3>3D-printed rib</h3><p>Free to iterate, and it bolts straight into the existing block hardware.</p></article>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>Design decisions</h2></div>
+  <ol class="wide-block timeline reveal">
+    <li>
+      <div class="tl-copy"><span class="label">Step 1</span><h3>L-section rib</h3><p>35 × 40 mm with 10 mm walls, 312 mm bolt to bolt, mounted through the existing block bolts.</p></div>
+      <svg class="tl-fig" viewBox="0 0 290 220" role="img" aria-label="Cross-section of the L-rib: 35 mm flange, 40 mm overall height, 10 mm walls, neutral axis 25.8 mm from the bottom">
+        <rect x="40" y="22" width="190" height="6" class="plate-s"/>
+        <text x="236" y="29" class="dim">plate</text>
+        <path d="M70 28h140v40h-100v120h-40z" class="xsec"/>
+        <line x1="40" x2="240" y1="85" y2="85" class="na"/>
+        <text x="242" y="89" class="dim na-t">N.A.</text>
+        <line x1="70" x2="210" y1="14" y2="14" class="dl"/><text x="140" y="11" text-anchor="middle" class="dim">35</text>
+        <line x1="52" x2="52" y1="28" y2="188" class="dl"/><text x="46" y="112" text-anchor="end" class="dim">40</text>
+        <line x1="70" x2="110" y1="202" y2="202" class="dl"/><text x="90" y="216" text-anchor="middle" class="dim">10</text>
+        <line x1="130" x2="130" y1="85" y2="188" class="dl na-d"/><text x="136" y="145" class="dim na-t">ȳ = 25.8</text>
+      </svg>
+    </li>
+    <li>
+      <div class="tl-copy"><span class="label">Step 2</span><h3>Killed the mid-span joint</h3><p>Version 1 was split in two to fit the printer and joined by one bolt at the center. That is where bending moment peaks (M = PL/4), and a single bolt acts as a hinge. I redesigned it to print as one piece, laid diagonally across the bed.</p></div>
+      <svg class="tl-fig" viewBox="0 0 260 170" role="img" aria-label="Simply supported beam with a center load and a triangular bending moment diagram peaking at mid-span, where the version 1 joint sat">
+        <line x1="20" x2="240" y1="50" y2="50" class="beam"/>
+        <path d="M20 50l-8 14h16zM240 50l-8 14h16z" class="sup"/>
+        <path d="M130 10v34" class="arrow"/><path d="M130 46l-5-9h10z" class="arrow-h"/>
+        <text x="138" y="22" class="dim">P = 196 N</text>
+        <path d="M20 90L130 150L240 90z" class="mdia"/>
+        <line x1="20" x2="240" y1="90" y2="90" class="dl"/>
+        <circle cx="130" cy="50" r="6" class="hinge"/>
+        <text x="130" y="166" text-anchor="middle" class="dim acc">M max = PL/4 at the v1 joint</text>
+      </svg>
+    </li>
+    <li>
+      <div class="tl-copy"><span class="label">Step 3</span><h3>Print orientation</h3><p>Printed flange-down, so extrusion lines run the full length of the beam and carry the bending stress. Shear across the layer lines checks out at <strong>0.36 MPa vs 27 MPa</strong> layer strength.</p></div>
+      <div class="tl-meter" aria-label="Layer-line shear 0.36 megapascals against 27 megapascals layer strength">
+        <div class="meter"><i style="--w:1.3%"></i></div>
+        <div class="meter-l"><span>0.36 MPa layer shear</span><span>27 MPa layer strength</span></div>
+      </div>
+    </li>
+    <li>
+      <div class="tl-copy"><span class="label">Step 4</span><h3>Print settings</h3><p>PA6-GF dried before printing, a hardened nozzle for the abrasive glass fiber, and 6 walls.</p></div>
+    </li>
+  </ol>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>The calculation</h2></div>
+  <div class="story-copy reveal">
+<p>Modeled as a simply supported beam with the full 196 N at mid-span, using dry PA6-GF datasheet values (E = 3,670 MPa, 120 MPa bending strength). Stress and layer shear sit far below their limits, so stiffness governs the design.</p>
+  </div>
+  <div class="wide-block calc reveal">
+    <table>
+      <thead><tr><th>#</th><th>Step</th><th>Equation</th><th class="n">Result</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Deflection target</td><td><i>δ</i> = <i>PL</i>³ / 48<i>EI</i></td><td class="n">solve for <i>I</i></td></tr>
+        <tr><td>2</td><td>Neutral axis</td><td><i>ȳ</i> = Σ<i>A y</i> / Σ<i>A</i></td><td class="n">25.8 mm</td></tr>
+        <tr><td>3</td><td>Moment of inertia</td><td><i>I</i> = Σ(<i>bh</i>³/12 + <i>Ad</i>²)</td><td class="n">90,032 mm⁴</td></tr>
+        <tr class="hl"><td>4</td><td>Deflection</td><td>(196)(312)³ / 48(3670)(90,032)</td><td class="n">0.38 mm</td></tr>
+        <tr><td>5</td><td>Peak moment</td><td><i>M</i> = <i>PL</i>/4</td><td class="n">15,304 N·mm</td></tr>
+        <tr><td>6</td><td>Bending stress</td><td><i>σ</i> = <i>Mc</i>/<i>I</i></td><td class="n">4.4 MPa</td></tr>
+        <tr><td>7</td><td>Safety factor</td><td>120 / 4.38</td><td class="n">27</td></tr>
+        <tr><td>8</td><td>Layer-line shear</td><td><i>τ</i> = <i>VQ</i>/<i>It</i></td><td class="n">0.36 MPa</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="gallery single reveal">
+    <figure class="fig">
+      <div class="fig-plate"><img src="sag-calc-sheet.png" alt="Top plate stiffening rib design calculation sheet" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
+      <figcaption>My full calculation sheet (Dec 7, 2026). A spread load would give 62.5% of these values, so the point-load case is conservative.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>Why PA6-GF</h2></div>
+  <div class="story-copy reveal">
+<p>Stiffness alone didn’t demand an advanced material: the same rib in PLA would droop 0.50 mm. I chose glass-filled nylon because the rib carries load for long periods, so creep resistance matters, and it is far more heat resistant (about 182 °C vs 57 °C for PLA).</p>
+  </div>
+  <div class="wide-block bars reveal" aria-label="Calculated mid-span droop under 20 kilograms by configuration">
+    <div class="bar-row"><span class="bar-name">Bare 1/16" plate</span><span class="bar"><i style="--w:100%"></i></span><span class="bar-val">11.9 mm</span></div>
+    <div class="bar-row"><span class="bar-name">Same rib in PLA</span><span class="bar"><i style="--w:4.2%"></i></span><span class="bar-val">0.50 mm</span></div>
+    <div class="bar-row chosen"><span class="bar-name">PA6-GF rib, bolted</span><span class="bar"><i style="--w:3.2%"></i></span><span class="bar-val">0.38 mm · 32×</span></div>
+    <div class="bar-row"><span class="bar-name">Rib + flange bonded (VHB)</span><span class="bar"><i style="--w:1.4%"></i></span><span class="bar-val">0.17 mm · 70×</span></div>
+  </div>
+</section>
+
+<section class="story">
+  <div class="story-head reveal"><h2>Result</h2></div>
+  <div class="story-copy reveal">
+<p>The one-piece rib bolts under the plate through the existing corner-block bolts, so nothing else in the assembly had to change. It takes the calculated droop from 11.9 mm to 0.38 mm, 32× stiffer, for 83 g of filament.</p>
+<p>Bonding the flange to the plate with VHB tape would take it further, to 0.17 mm (70×), by letting a 60 mm strip of the plate work with the rib.</p>
+  </div>
+  <section class="wide-block impact" aria-label="Key results">
+    <div><span class="label">Droop</span><strong>0.38 mm</strong><span>Down from 11.9 mm under 20 kg</span></div>
+    <div><span class="label">Bending stress</span><strong>4.4 MPa</strong><span>Safety factor of 27</span></div>
+    <div><span class="label">Material</span><strong>83 g</strong><span>Of PA6-GF filament</span></div>
+  </section>
+</section>
+
+<nav class="pager" aria-label="More projects">
+  <a class="prev" href="bagalong.html">
+    <span class="thumb photo"><img src="bagalong-lift.jpg" alt="" loading="lazy"></span>
+    <span><span class="label dir">← Back to P-02</span><strong>BagAlong Autonomous Tag-Along Bag</strong></span>
+  </a>
+  <a class="next" href="swing-bolt.html">
+    <span class="thumb"><img src="swing-thumb.png" alt="" loading="lazy"></span>
+    <span><span class="label dir">Next → · P-03</span><strong>Swing Bolt Demold System</strong></span>
+  </a>
+</nav>
+
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<script src="site.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* hero stat: count 11.9 down to 0.38 when it scrolls into view */
+  var num = document.querySelector('[data-count-from]');
+  var played = false;
+  function countDown() {
+    if (played) return; played = true;
+    var a = parseFloat(num.dataset.countFrom), b = parseFloat(num.dataset.countTo);
+    if (reduce) { num.textContent = b.toFixed(2); return; }
+    var t0 = null, dur = 1600;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      var v = a + (b - a) * e;
+      num.textContent = v >= 1 ? v.toFixed(1) : v.toFixed(2);
+      if (k < 1) requestAnimationFrame(step);
+    }
+    num.textContent = a.toFixed(1);
+    requestAnimationFrame(step);
+  }
+
+  /* bars and meter grow when they scroll into view */
+  var grow = document.querySelectorAll('.bars, .tl-meter');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        if (e.target === num) countDown(); else e.target.classList.add('grown');
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.35 });
+    io.observe(num);
+    grow.forEach(function (g) { io.observe(g); });
+  } else { countDown(); grow.forEach(function (g) { g.classList.add('grown'); }); }
+
+  /* sag demo: droop is linear in load (11.9 mm bare, 0.38 mm with rib at 20 kg) */
+  var D20 = { bare: 11.9, rib: 0.38 };
+  var PX_PER_MM = (627 - 53) / 380 * 3;   /* drawing scale, vertical exaggerated 3x */
+  var mode = 'bare';
+  var load = document.getElementById('sag-load');
+  var plate = document.getElementById('sag-plate'), rib = document.getElementById('sag-rib');
+  var box = document.getElementById('sag-box'), boxt = document.getElementById('sag-boxt');
+  var kgOut = document.getElementById('sag-kg'), mmOut = document.getElementById('sag-mm');
+  function draw() {
+    var kg = parseFloat(load.value), d = D20[mode] * kg / 20, y = d * PX_PER_MM;
+    plate.setAttribute('d', 'M53 70 Q340 ' + (70 + 2 * y).toFixed(2) + ' 627 70');
+    rib.setAttribute('d', mode === 'rib'
+      ? 'M66 73 Q340 ' + (73 + 2 * y).toFixed(2) + ' 614 73 L614 85 Q340 ' + (85 + 2 * y).toFixed(2) + ' 66 85 Z' : '');
+    var h = 8 + kg * 1.3;
+    box.setAttribute('y', (70 + y - h).toFixed(2)); box.setAttribute('height', h.toFixed(2));
+    box.style.display = boxt.style.display = kg > 0 ? '' : 'none';
+    boxt.setAttribute('y', (70 + y - h - 6).toFixed(2)); boxt.textContent = kg + ' kg';
+    kgOut.textContent = kg + ' kg';
+    mmOut.textContent = (d >= 1 ? d.toFixed(1) : d.toFixed(2)) + ' mm';
+  }
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.seg button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      mode = b.dataset.mode; draw();
+    });
+  });
+  load.addEventListener('input', draw);
+  draw();
+})();
+</script>
+</body>
+</html>

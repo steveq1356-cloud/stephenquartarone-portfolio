@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,18 +30,10 @@
 
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="index.html">
-      <span class="brand-mark ticks">SQ</span>
-      <span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span></a>
     <div class="nav-links">
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#working-on">Working On</a>
-      <a href="tldr.html">TLDR</a>
       <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a href="tldr.html">TLDR</a>
     </div>
   </nav>
   <div class="progress" aria-hidden="true"></div>
@@ -55,53 +47,46 @@
     <a class="back" href="index.html#projects"><span class="arrow">←</span> All projects</a>
     <span class="proj-no">PROJECT <b>P-03</b> / 07</span>
   </div>
-  <p class="eyebrow">Manufacturing Process Improvement</p>
+  <p class="eyebrow">Process improvement</p>
   <h1>Swing Bolt Demold System</h1>
-  <p class="case-subtitle">A production-floor redesign that eliminated removable hardware, preserved mold alignment, and reduced demolding time by 83%.</p>
+  <p class="case-subtitle">Retained swing bolts replaced ten loose bolts per cycle and cut demolding time by 83%.</p>
   <div class="tb">
     <div><span class="label">Organization</span><div class="tb-org"><img class="org-logo" src="logo-globe.jpg" alt=""><strong>Globe Composite Solutions</strong></div></div>
     <div><span class="label">Date</span><strong>Spring 2026</strong></div>
     <div><span class="label">Role</span><strong>Manufacturing Engineering Co-op</strong></div>
-    <div><span class="label">Core Skills</span><strong>Machining · Assembly · Process Improvement</strong></div>
+    <div><span class="label">Tools &amp; skills</span><strong>Machining · Assembly · Process improvement</strong></div>
   </div>
 </section>
-
 <div class="hero-fig reveal">
 <figure class="fig">
   <div class="fig-plate"><img src="swing-thumb.png" alt="Swing bolt demold system installed on a production mold, with close-ups of the hardware"><span class="fig-zoom">Click to enlarge</span></div>
   <figcaption>Swing bolts installed on a production mold, with close-ups of the retained hardware.</figcaption>
 </figure>
 </div>
-
 <section class="impact reveal" aria-label="Key results">
-  <div><span class="label">Reduction</span><strong>83%</strong><span>Reduction in demolding time</span></div>
-  <div><span class="label">Cycle time</span><strong>12 → 2 min</strong><span>Approximate cycle-time improvement</span></div>
+  <div><span class="label">Cycle time</span><strong>12 → 2 min</strong><span>Demolding time per cycle</span></div>
   <div><span class="label">Savings</span><strong>$380K+</strong><span>Projected annual labor savings</span></div>
+  <div><span class="label">Cost</span><strong>$100–200</strong><span>To retrofit each mold</span></div>
 </section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">The Problem</p><h2>A repeated bottleneck on every cycle.</h2></div>
+  <div class="story-head reveal"><h2>The problem</h2></div>
   <div class="story-copy reveal">
-<p>The existing process required operators to completely remove ten bolts every time a mold was opened. Because the side bars rarely aligned correctly during reassembly, employees often had to use mallets to force the bolts back into place.</p>
-<p>This added time to every cycle, created opportunities to lose hardware, and caused inconsistent alignment that could lead to part leakage and dimensional variation.</p>
+<p>Every time a mold was opened, operators removed ten bolts. The side bars rarely lined back up, so the bolts were hammered back in with mallets. That cost time on every cycle, lost hardware, and caused leaks and dimensional variation.</p>
   </div>
 </section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">The Solution</p><h2>Keep the alignment. Keep the hardware.</h2></div>
+  <div class="story-head reveal"><h2>The fix</h2></div>
   <div class="story-copy reveal">
-<p>I designed and built a swing-bolt mechanism using scrap aluminum and off-the-shelf McMaster-Carr hardware. I machined the components, coordinated CNC drilling and tapping of the steel mold structure, and assembled the system using swing bolts and shoulder bolts.</p>
-<p>The design kept one mold face attached to the side bars so alignment remained fixed. Operators now loosen the bolts, rotate them away, and open the mold without removing hardware.</p>
-<div class="video-frame"><video controls playsinline preload="metadata" poster="swing-thumb.png"><source src="swing-bolt-demold.mp4" type="video/mp4"></video></div>
-<p class="video-note">Demolding demonstration shown at 2× speed.</p>
+<p>I designed and built a swing-bolt system from scrap aluminum and McMaster-Carr hardware, machined the parts, and coordinated CNC drilling and tapping of the steel mold.</p>
+<p>One mold face stays attached to the side bars, so alignment never changes. Operators loosen the bolts, swing them away, and open the mold with nothing to remove.</p>
   </div>
+<div class="wide-block reveal"><div class="video-frame"><video controls playsinline preload="metadata" poster="swing-thumb.png"><source src="swing-bolt-demold.mp4" type="video/mp4"></video></div>
+<p class="video-note">Demolding demonstration shown at 2× speed.</p></div>
 </section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">Results</p><h2>Faster, safer, and more repeatable.</h2></div>
+  <div class="story-head reveal"><h2>Results</h2></div>
   <div class="story-copy reveal">
-<p>Demolding time dropped from approximately 12 minutes to 2 minutes. The redesign eliminated loose hardware, reduced mallet use, maintained alignment, produced straighter parts, and eliminated leakage caused by misaligned mold faces.</p>
-<p>Implementation cost was approximately $100–$200 per mold because the system used mostly scrap aluminum and standard hardware.</p>
+<p>Demolding dropped from about 12 minutes to 2. No loose hardware, far less mallet use, straighter parts, and no leaks from misaligned faces, at roughly $100–200 per mold.</p>
   </div>
 </section>
 
@@ -121,18 +106,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="title-block">
-      <div><span class="label">Drawn by</span><strong>Stephen Quartarone</strong></div>
-      <div><span class="label">Title</span><strong>Engineering Portfolio</strong></div>
-      <div><span class="label">Org</span><strong>Northeastern University</strong></div>
-      <div><span class="label">Rev</span><strong>2026</strong></div>
-      <div><span class="label">Sheet</span><strong>5 of 9</strong></div>
-    </div>
-    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering</span><a href="#main">Back to top ↑</a></div>
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
   </div>
 </footer>
 
-<div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
 <script src="site.js"></script>
 </body>
 </html>

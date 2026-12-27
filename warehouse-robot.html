@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,18 +30,10 @@
 
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="index.html">
-      <span class="brand-mark ticks">SQ</span>
-      <span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span></a>
     <div class="nav-links">
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#working-on">Working On</a>
-      <a href="tldr.html">TLDR</a>
       <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a href="tldr.html">TLDR</a>
     </div>
   </nav>
   <div class="progress" aria-hidden="true"></div>
@@ -55,90 +47,73 @@
     <a class="back" href="index.html#projects"><span class="arrow">←</span> All projects</a>
     <span class="proj-no">PROJECT <b>P-05</b> / 07</span>
   </div>
-  <p class="eyebrow">Mechanical Design · Robotics · CAD · Prototyping</p>
-  <h1>Autonomous Mobile Robot (AMR)</h1>
-  <p class="case-subtitle">A warehouse robot that autonomously followed routes, detected storage locations, lifted crates, and transported them without human intervention.</p>
+  <p class="eyebrow">Northeastern Cornerstone · Robotics</p>
+  <h1>Autonomous Mobile Robot</h1>
+  <p class="case-subtitle">A team-built warehouse robot that followed routes, found storage locations, and lifted and moved crates on its own.</p>
   <div class="tb">
     <div><span class="label">Organization</span><div class="tb-org"><img class="org-logo" src="logo-northeastern.png" alt=""><strong>Northeastern University, Cornerstone Engineering</strong></div></div>
-    <div><span class="label">Date</span><strong>Spring 2025 · Academic Project</strong></div>
-    <div><span class="label">Role</span><strong>Mechanical Design &amp; Lifting-System Development</strong></div>
-    <div><span class="label">Core Skills</span><strong>Fusion 360 · Arduino · 3D Printing · Robotics</strong></div>
+    <div><span class="label">Date</span><strong>Spring 2025</strong></div>
+    <div><span class="label">Role</span><strong>Mechanical design &amp; lifting system</strong></div>
+    <div><span class="label">Tools &amp; skills</span><strong>Fusion 360 · Arduino · 3D printing</strong></div>
   </div>
 </section>
-
 <div class="hero-fig reveal">
 <figure class="fig photo">
   <div class="fig-plate"><img src="robot-thumb.jpg" alt="Render of the autonomous mobile robot with its scissor lift"><span class="fig-zoom">Click to enlarge</span></div>
   <figcaption>Fusion 360 render of the robot chassis and rack-and-pinion scissor lift.</figcaption>
 </figure>
 </div>
-
-<section class="impact reveal" aria-label="Key results">
-  <div><span class="label">Control</span><strong>Autonomous</strong><span>Line tracking and obstacle sensing</span></div>
-  <div><span class="label">Fabrication</span><strong>3D Printed</strong><span>Iterative mechanical components</span></div>
-  <div><span class="label">Systems</span><strong>Integrated</strong><span>Mechanical, electrical, and software systems</span></div>
-</section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">Project Overview</p><h2>A complete autonomous material-handling prototype.</h2></div>
+  <div class="story-head reveal"><h2>Overview</h2></div>
   <div class="story-copy reveal">
-<p>As part of Northeastern University’s Cornerstone Engineering program, my team designed and built an Autonomous Mobile Robot capable of navigating a warehouse environment, detecting storage locations, lifting crates, and transporting them to their destination without human intervention.</p>
-<p>The project required us to combine mechanical design, electronics, programming, and manufacturing into a functional prototype while working within strict time and budget constraints.</p>
+<p>In Northeastern’s Cornerstone Engineering program, my team built a robot that navigates a model warehouse, detects storage locations, and lifts and transports crates without human input, on a tight time and budget.</p>
   </div>
 </section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">Mechanical Design</p><h2>Developing the scissor-lift system.</h2></div>
+  <div class="story-head reveal"><h2>The scissor lift</h2></div>
   <div class="story-copy reveal">
-<p>My primary responsibility focused on the robot’s mechanical design and lifting system. I designed and modeled components in Autodesk Fusion 360 and helped develop a rack-and-pinion-driven scissor lift capable of raising and lowering crates while maintaining stability.</p>
-<p>Multiple design iterations were evaluated to improve strength, reduce friction, increase lifting performance, and simplify assembly. Components were 3D printed before being integrated with Arduino electronics, motors, sensors, and custom hardware.</p>
-<div class="gallery">
+<p>My focus was the mechanical design and the lifting system. I modeled the robot in Fusion 360 and helped develop a 3D-printed, rack-and-pinion-driven scissor lift, iterating it for strength, lower friction, more lift, and easier assembly.</p>
+  </div>
+<div class="gallery three reveal">
 <figure class="fig">
   <div class="fig-plate"><img src="robot-lift-cad.png" alt="Fusion 360 model of the rack-and-pinion scissor lift" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>Rack-and-pinion scissor lift modeled in Fusion 360.</figcaption>
+  <figcaption>Rack-and-pinion scissor lift.</figcaption>
 </figure>
 <figure class="fig">
   <div class="fig-plate"><img src="robot-chassis-cad.png" alt="Fusion 360 model of the full chassis and lift assembly" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>Full chassis and lift assembly, with a drive motor at each corner.</figcaption>
+  <figcaption>Chassis and lift, with a drive motor at each corner.</figcaption>
 </figure>
-</div>
-  </div>
-</section>
-
-<section class="story">
-  <div class="story-head reveal"><p class="kicker">Iteration</p><h2>Testing exposed what CAD could not.</h2></div>
-  <div class="story-copy reveal">
-<p>Early prototypes revealed issues with component clearances, servo placement, structural rigidity, and friction within the lift mechanism. We repeatedly modified the CAD models, printed updated components, tested performance, and refined the system until the robot consistently completed its tasks.</p>
-<p>Testing also led us to redesign portions of the warehouse layout and shelving to improve navigation and sensor reliability.</p>
-<div class="gallery single">
 <figure class="fig">
   <div class="fig-plate"><img src="robot-lift-parts.png" alt="Scissor arms, rack, and pinion gear modeled as separate parts" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>Scissor arms, rack, and pinion gear, modeled as separate parts for 3D printing.</figcaption>
+  <figcaption>Arms, rack, and pinion split out for printing.</figcaption>
 </figure>
 </div>
+</section>
+<section class="story">
+  <div class="story-head reveal"><h2>Testing and iteration</h2></div>
+  <div class="story-copy reveal">
+<p>Prototypes exposed clearance, servo placement, rigidity, and friction problems. We fixed them in CAD, reprinted, and retested until the robot ran reliably, and reworked the shelving layout to make sensing more dependable.</p>
   </div>
 </section>
-
 <section class="story">
-  <div class="story-head reveal"><p class="kicker">Final System</p><h2>Mechanical and electrical systems working together.</h2></div>
+  <div class="story-head reveal"><h2>The finished robot</h2></div>
   <div class="story-copy reveal">
-<p>The final robot integrated a scissor lift, line-following sensors, ultrasonic distance sensing, and an Arduino-controlled drivetrain into a single autonomous platform.</p>
-<p>The project strengthened my understanding of mechanical design, rapid prototyping, interdisciplinary integration, and continuous improvement throughout product development.</p>
-<div class="gallery">
-<figure class="fig photo tall">
+<p>The final robot combined the scissor lift, line-following sensors, ultrasonic distance sensing, and an Arduino-controlled drivetrain.</p>
+  </div>
+<div class="gallery three reveal">
+<figure class="fig photo">
   <div class="fig-plate"><img src="robot-built.jpg" alt="The finished autonomous mobile robot with its red 3D-printed frame and scissor lift" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>The finished robot: printed frame, scissor lift, drive motors, and ultrasonic sensor.</figcaption>
+  <figcaption>Printed frame, scissor lift, drive motors, and ultrasonic sensor.</figcaption>
 </figure>
 <figure class="fig photo">
   <div class="fig-plate"><img src="robot-floor.png" alt="The completed robot on the floor before a test run" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>Completed robot ready for a test run.</figcaption>
+  <figcaption>Ready for a test run.</figcaption>
 </figure>
 <figure class="fig photo">
   <div class="fig-plate"><img src="robot-electronics.png" alt="Arduino board and wiring inside the robot chassis" loading="lazy"><span class="fig-zoom">Click to enlarge</span></div>
-  <figcaption>Arduino electronics and wiring inside the chassis.</figcaption>
+  <figcaption>Arduino electronics and wiring.</figcaption>
 </figure>
 </div>
-  </div>
 </section>
 
 <nav class="pager" aria-label="More projects">
@@ -148,7 +123,7 @@
   </a>
   <a class="next ticks" href="wire-saw.html">
     <span class="thumb"><img src="wire-thumb.jpg" alt="" loading="lazy"></span>
-    <span><span class="label dir">Next → · P-06</span><strong>Temporary Wire Saw Containment Enclosure</strong></span>
+    <span><span class="label dir">Next → · P-06</span><strong>Wire Saw Containment Enclosure</strong></span>
   </a>
 </nav>
 
@@ -157,18 +132,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="title-block">
-      <div><span class="label">Drawn by</span><strong>Stephen Quartarone</strong></div>
-      <div><span class="label">Title</span><strong>Engineering Portfolio</strong></div>
-      <div><span class="label">Org</span><strong>Northeastern University</strong></div>
-      <div><span class="label">Rev</span><strong>2026</strong></div>
-      <div><span class="label">Sheet</span><strong>7 of 9</strong></div>
-    </div>
-    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering</span><a href="#main">Back to top ↑</a></div>
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
   </div>
 </footer>
 
-<div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
 <script src="site.js"></script>
 </body>
 </html>

@@ -22,7 +22,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -30,18 +30,10 @@
 
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
-    <a class="brand" href="index.html">
-      <span class="brand-mark ticks">SQ</span>
-      <span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span>
-    </a>
-    <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
+    <a class="brand" href="index.html"><span class="brand-text"><span class="brand-name">Stephen Quartarone</span><span class="brand-sub">Mechanical Engineering</span></span></a>
     <div class="nav-links">
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#working-on">Working On</a>
-      <a href="tldr.html">TLDR</a>
       <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
-      <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+      <a href="tldr.html">TLDR</a>
     </div>
   </nav>
   <div class="progress" aria-hidden="true"></div>
@@ -51,45 +43,14 @@
 
   <!-- ===== HERO ===== -->
   <section class="hero">
-    <svg class="hero-drawing" viewBox="0 0 800 800" fill="none" stroke="currentColor" aria-hidden="true">
-      <circle class="draw" cx="400" cy="400" r="300" stroke-width="1.4" pathLength="1"/>
-      <circle class="draw d2" cx="400" cy="400" r="110" stroke-width="1.4" pathLength="1"/>
-      <circle class="draw d2" cx="400" cy="400" r="150" stroke-width=".8" pathLength="1"/>
-      <g>
-        <circle class="draw d3" cx="610" cy="400" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="548.5" cy="251.5" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="400" cy="190" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="251.5" cy="251.5" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="190" cy="400" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="251.5" cy="548.5" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="400" cy="610" r="18" stroke-width="1.2" pathLength="1"/>
-        <circle class="draw d3" cx="548.5" cy="548.5" r="18" stroke-width="1.2" pathLength="1"/>
-      </g>
-      <g class="fade" stroke-width=".9">
-        <path d="M60 400H740M400 60V740" stroke-dasharray="30 6 4 6"/>
-        <circle cx="400" cy="400" r="210" stroke-dasharray="30 6 4 6"/>
-        <path d="M100 392V36M700 392V36"/>
-        <path d="M112 54H354M446 54H688"/>
-        <path d="M100 54l14-5v10zM700 54l-14-5v10z" fill="currentColor" stroke="none"/>
-        <path d="M561 238L640 150H760"/>
-        <path d="M561 238l4-13 7 6z" fill="currentColor" stroke="none"/>
-      </g>
-      <g class="fade" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="17" letter-spacing="1">
-        <text x="400" y="60" text-anchor="middle">Ø600</text>
-        <text x="648" y="140">8× Ø36 EQ SP</text>
-        <text x="418" y="232" font-size="14">PCD Ø420</text>
-      </g>
-    </svg>
 
     <div class="wrap">
       <p class="eyebrow">Mechanical Engineering Portfolio</p>
       <h1>Stephen Quartarone</h1>
       <div class="hero-row">
-        <p class="hero-lead">A selection of engineering projects spanning manufacturing, mechanical design, robotics, CAD, 3D printing, analysis, and hands-on implementation.</p>
+        <p class="hero-lead">Engineering projects in manufacturing, mechanical design, robotics, and 3D printing, taken from CAD to finished hardware.</p>
         <div class="hero-actions">
-          <a class="btn btn--primary" href="#projects">View projects <span class="arrow">↓</span></a>
-          <a class="btn" href="tldr.html">The quick version <span class="arrow">→</span></a>
-          <a class="btn" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
+          <a class="btn btn--primary" href="tldr.html">The quick version <span class="arrow">→</span></a>
         </div>
       </div>
     </div>
@@ -108,7 +69,7 @@
 
       <div class="project-grid">
 
-        <a class="card card--feature ticks reveal" href="dual-cavity.html">
+        <a class="card card--feature reveal" href="dual-cavity.html">
           <div class="plate">
             <span class="plate-id">P-<b>01</b></span>
             <img src="dual-thumb.jpg" alt="CAD render of the dual-cavity polyurethane mold on its rolling base">
@@ -120,12 +81,12 @@
             <p class="card-summary">Designed a dual-cavity production mold to improve throughput, floor-space efficiency, and operator safety.</p>
             <div class="metric-pair">
               <div><strong>2×</strong><span>Production in the same floor space</span></div>
-              <div><strong>≈ $600K</strong><span>Project allocation</span></div>
+              <div><strong>≈ $600K</strong><span>Production rollout approved</span></div>
             </div>
           </div>
         </a>
 
-        <a class="card card--feature card--flip ticks reveal" href="bagalong.html">
+        <a class="card card--feature card--flip reveal" href="bagalong.html">
           <div class="plate photo">
             <span class="plate-id">P-<b>02</b></span>
             <img src="bagalong-lift.jpg" alt="BagAlong with its side panel open, showing the scissor lift raising a payload" loading="lazy">
@@ -142,7 +103,7 @@
           </div>
         </a>
 
-        <a class="card ticks reveal" href="swing-bolt.html">
+        <a class="card reveal" href="swing-bolt.html">
           <div class="plate">
             <span class="plate-id">P-<b>03</b></span>
             <img src="swing-thumb.png" alt="Swing bolt demold system installed on a production mold" loading="lazy">
@@ -156,7 +117,7 @@
           </div>
         </a>
 
-        <a class="card ticks reveal" href="test-molds.html">
+        <a class="card reveal" href="test-molds.html">
           <div class="plate">
             <span class="plate-id">P-<b>04</b></span>
             <img src="test-thumb-redacted.png" alt="Redacted assembly drawing of the polyurethane test mold" loading="lazy">
@@ -166,11 +127,11 @@
             <div class="org"><img class="org-logo" src="logo-globe.jpg" alt="Globe Composite Solutions"><span class="label">Globe Composite · 2026</span></div>
             <h3>Polyurethane Test Molds</h3>
             <p class="card-summary">Developed six production test molds and a complete rolling test system for daily material evaluation.</p>
-            <div class="metric"><strong>6 molds</strong><span>Leak-free and in daily use</span></div>
+            <div class="metric"><strong>9 molds</strong><span>6 in daily use, 3 ready for ramp-up</span></div>
           </div>
         </a>
 
-        <a class="card card--feature card--flip ticks reveal" href="warehouse-robot.html">
+        <a class="card reveal" href="warehouse-robot.html">
           <div class="plate photo">
             <span class="plate-id">P-<b>05</b></span>
             <img src="robot-thumb.jpg" alt="Render of the autonomous mobile robot with its scissor lift" loading="lazy">
@@ -180,14 +141,10 @@
             <div class="org"><img class="org-logo" src="logo-northeastern.png" alt="Northeastern University"><span class="label">Northeastern · Spring 2025</span></div>
             <h3>Autonomous Mobile Robot</h3>
             <p class="card-summary">Designed and iterated a 3D-printed scissor-lift system for an autonomous warehouse robot.</p>
-            <div class="metric-pair">
-              <div><strong>Scissor lift</strong><span>Rack-and-pinion, 3D printed</span></div>
-              <div><strong>Autonomous</strong><span>Line tracking and obstacle sensing</span></div>
-            </div>
           </div>
         </a>
 
-        <a class="card ticks reveal" href="wire-saw.html">
+        <a class="card reveal" href="wire-saw.html">
           <div class="plate">
             <span class="plate-id">P-<b>06</b></span>
             <img src="wire-thumb.jpg" alt="CAD model of the PVC containment enclosure frame around the workpiece" loading="lazy">
@@ -195,13 +152,13 @@
           </div>
           <div class="card-body">
             <div class="org"><img class="org-logo" src="logo-ess.png" alt="Engineered Syntactic Systems"><span class="label">Engineered Syntactic · 2026</span></div>
-            <h3>Temporary Wire Saw Containment Enclosure</h3>
+            <h3>Wire Saw Containment Enclosure</h3>
             <p class="card-summary">Created a rapid, low-cost enclosure to eliminate an airborne dust hazard during a critical repair.</p>
-            <div class="metric"><strong>Days</strong><span>Design to deployment</span></div>
+            <div class="metric"><strong>26 × 20 × 29 ft</strong><span>Saw too big to enclose, so I enclosed only the part</span></div>
           </div>
         </a>
 
-        <a class="card ticks reveal" href="parallettes.html">
+        <a class="card card--feature card--flip reveal" href="parallettes.html">
           <div class="plate photo">
             <span class="plate-id">P-<b>07</b></span>
             <img src="white-parallettes.png" alt="White 3D-printed modular parallettes with a wooden handle" loading="lazy">
@@ -210,8 +167,11 @@
           <div class="card-body">
             <div class="org"><span class="mark" aria-hidden="true">SQ</span><span class="label">Personal project · 2026</span></div>
             <h3>Parallette Gym Equipment</h3>
-            <p class="card-summary">Designed, printed, tested, and validated a 3D-printed parallette using FEA and real-world calisthenics use.</p>
-            <div class="metric"><strong>0.90 MPa</strong><span>Peak stress under a 228 N load</span></div>
+            <p class="card-summary">3D-printed calisthenics parallettes I designed, checked in ANSYS, train on every week, and sell.</p>
+            <div class="metric-pair">
+              <div><strong>&gt; 20</strong><span>Safety factor in FEA</span></div>
+              <div><strong>10 sets</strong><span>Sold directly to customers</span></div>
+            </div>
           </div>
         </a>
 
@@ -230,7 +190,7 @@
         </div>
       </div>
 
-      <article class="wip ticks reveal">
+      <article class="wip reveal">
         <figure class="wip-media">
           <div class="stage">
             <span class="plate-id">WIP-<b>01</b></span>
@@ -274,7 +234,7 @@
       </div>
 
       <div class="about-grid reveal">
-        <aside class="spec-card ticks" aria-label="Profile summary">
+        <aside class="spec-card" aria-label="Profile summary">
           <div class="spec-photo">
             <img src="headshot.jpg" alt="Stephen Quartarone headshot" width="400" height="400" loading="lazy">
             <span class="spec-tag">DETAIL A · SCALE 1:1</span>
@@ -297,6 +257,21 @@
           </div>
         </div>
       </div>
+      <div class="certs-block reveal">
+        <p class="label certs-title">Certifications</p>
+        <div class="certs" aria-label="Certifications">
+          <div class="certs-track">
+          <div class="cert"><span class="cert-badge">CSWA</span><div><strong>Certified SolidWorks Associate</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert"><span class="cert-badge">AM</span><div><strong>SolidWorks Additive Manufacturing</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert"><span class="cert-badge">SUS</span><div><strong>SolidWorks Sustainability</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert"><span class="cert-badge">L1</span><div><strong>High-Power Rocketry, Level 1</strong><span>Rocketry certification</span></div></div>
+          <div class="cert" aria-hidden="true"><span class="cert-badge">CSWA</span><div><strong>Certified SolidWorks Associate</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert" aria-hidden="true"><span class="cert-badge">AM</span><div><strong>SolidWorks Additive Manufacturing</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert" aria-hidden="true"><span class="cert-badge">SUS</span><div><strong>SolidWorks Sustainability</strong><span>Dassault Systèmes</span></div></div>
+          <div class="cert" aria-hidden="true"><span class="cert-badge">L1</span><div><strong>High-Power Rocketry, Level 1</strong><span>Rocketry certification</span></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -310,6 +285,10 @@
         <div>
           <h2 class="title">Let’s build something worth talking about.</h2>
           <p class="contact-copy">I’m interested in mechanical design, manufacturing, aerospace, robotics, and product-development opportunities.</p>
+          <div class="closing-actions">
+            <a class="btn btn--primary" href="resume.pdf" target="_blank" rel="noopener">Résumé <span class="arrow">↗</span></a>
+            <a class="btn" href="#projects">View projects <span class="arrow">↑</span></a>
+          </div>
         </div>
         <div class="contact-list">
           <div class="contact-row">
@@ -332,18 +311,10 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="title-block">
-      <div><span class="label">Drawn by</span><strong>Stephen Quartarone</strong></div>
-      <div><span class="label">Title</span><strong>Engineering Portfolio</strong></div>
-      <div><span class="label">Org</span><strong>Northeastern University</strong></div>
-      <div><span class="label">Rev</span><strong>2026</strong></div>
-      <div><span class="label">Sheet</span><strong>1 of 9</strong></div>
-    </div>
-    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering</span><a href="#main">Back to top ↑</a></div>
+    <div class="footer-note"><span>Stephen Quartarone · Mechanical Engineering · Northeastern University</span><a href="#main">Back to top ↑</a></div>
   </div>
 </footer>
 
-<div class="coords" aria-hidden="true"><span>X <b data-x>0000</b></span><span>Y <b data-y>0000</b></span></div>
 <script src="site.js"></script>
 <script src="insertpress.js"></script>
 </body>
